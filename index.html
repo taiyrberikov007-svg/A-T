@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЖЖ-ға шақырту | Тайыр & Айдана</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a0b2e 0%, #3b145c 50%, #7a1c64 100%);
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Артқы фондағы жұмсақ жарықтар */
+        .glow {
+            position: fixed;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 77, 148, 0.35) 0%, rgba(0,0,0,0) 70%);
+            z-index: 0;
+            pointer-events: none;
+        }
+        .glow-1 { top: -100px; left: -100px; }
+        .glow-2 { bottom: -100px; right: -100px; background: radial-gradient(circle, rgba(168, 85, 247, 0.4) 0%, rgba(0,0,0,0) 70%); }
+
+        /* Негізгі карточка */
+        .container {
+            position: relative;
+            z-index: 10;
+            width: 92%;
+            max-width: 650px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 28px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.45);
+            transition: all 0.6s ease;
+        }
+
+        .badge {
+            display: inline-block;
+            background: linear-gradient(90deg, #ff4d94, #ff85a2);
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+            box-shadow: 0 4px 15px rgba(255, 77, 148, 0.4);
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.3rem;
+            line-height: 1.25;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #ffffff, #ffd1e3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .authors {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #ffb3d1;
+            margin-bottom: 25px;
+        }
+
+        .invitation-text {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: #f3e8ff;
+            margin-bottom: 28px;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            border-radius: 18px;
+            border-left: 4px solid #ff4d94;
+        }
+
+        .invitation-text strong {
+            color: #ff85b3;
+            font-size: 1.15rem;
+        }
+
+        /* Уақыт пен орын блогы */
+        .details {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .detail-item {
+            background: rgba(255, 255, 255, 0.12);
+            padding: 12px 20px;
+            border-radius: 15px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        /* Кері санақ (Countdown) */
+        .countdown-title {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #e2c6ff;
+            margin-bottom: 12px;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 35px;
+        }
+
+        .time-box {
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 133, 179, 0.4);
+            border-radius: 16px;
+            padding: 12px 15px;
+            min-width: 75px;
+        }
+
+        .time-box span {
+            display: block;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #ff66a3;
+        }
+
+        .time-box small {
+            font-size: 0.75rem;
+            color: #ddd;
+            text-transform: uppercase;
+        }
+
+        /* Басты батырма */
+        .magic-btn {
+            background: linear-gradient(45deg, #ff2a85, #ff7eb3);
+            color: white;
+            border: none;
+            padding: 18px 36px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255, 42, 133, 0.6);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: pulse 2s infinite;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .magic-btn:hover {
+            transform: scale(1.06);
+            box-shadow: 0 15px 40px rgba(255, 42, 133, 0.85);
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 42, 133, 0.7); }
+            70% { box-shadow: 0 0 0 18px rgba(255, 42, 133, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 42, 133, 0); }
+        }
+
+        /* ЕКІНШІ БЕТ (Тосынсый) */
+        .hidden {
+            display: none !important;
+        }
+
+        .surprise-page {
+            animation: zoomIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes zoomIn {
+            from { opacity: 0; transform: scale(0.7); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .photo-frame {
+            position: relative;
+            width: 260px;
+            height: 320px;
+            margin: 0 auto 25px;
+            border-radius: 24px;
+            padding: 6px;
+            background: linear-gradient(45deg, #ff2a85, #ffd700, #ff7eb3, #a855f7);
+            background-size: 300% 300%;
+            animation: gradientBorder 4s ease infinite;
+            box-shadow: 0 20px 50px rgba(255, 42, 133, 0.5);
+        }
+
+        @keyframes gradientBorder {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px;
+            display: block;
+        }
+
+        .best-title {
+            font-size: 2.4rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            background: linear-gradient(to right, #fff, #ff85b3, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 5px 25px rgba(255, 102, 163, 0.4);
+            animation: floatText 3s ease-in-out infinite;
+        }
+
+        @keyframes floatText {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .sub-wishes {
+            font-size: 1.05rem;
+            color: #f8e8ff;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.15);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 10px 24px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Ұшатын жүректер анимациясы */
+        .heart {
+            position: fixed;
+            bottom: -50px;
+            font-size: 24px;
+            user-select: none;
+            pointer-events: none;
+            z-index: 999;
+            animation: flyUp linear forwards;
+        }
+
+        @keyframes flyUp {
+            0% {
+                transform: translateY(0) scale(0.8) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-115vh) scale(1.5) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 1.8rem; }
+            .best-title { font-size: 1.85rem; }
+            .time-box { min-width: 65px; padding: 10px; }
+            .time-box span { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+
+    <!-- 1-БЕТ: БАСТЫ ШАҚЫРУ БЕТІ -->
+    <div class="container" id="mainPage">
+        <div class="badge">Арнайы шақырту ✨</div>
+        <h1>Жұптық жұмыс (ЖЖ)-ға шақырту</h1>
+        <div class="authors">Дайындағандар: Тайыр & Айдана</div>
+
+        <div class="invitation-text">
+            Құрметті <strong>Балжан апай!</strong> 🌸<br>
+            Сізді біздің арнайы дайындаған жұптық жұмысымыздың құрметті қонағы әрі бағалаушысы болуға шын жүректен шақырамыз! Сіздің пікіріңіз бен қолдауыңыз біз үшін өте маңызды.
+        </div>
+
+        <div class="details">
+            <div class="detail-item">📅 03.12.2026</div>
+            <div class="detail-item">⏰ 17:00</div>
+            <div class="detail-item">💻 Google Meet қосымшасы</div>
+        </div>
+
+        <div class="countdown-title">Басталуына қалған уақыт:</div>
+        <div class="countdown" id="countdown">
+            <div class="time-box"><span id="days">00</span><small>Күн</small></div>
+            <div class="time-box"><span id="hours">00</span><small>Сағат</small></div>
+            <div class="time-box"><span id="minutes">00</span><small>Минут</small></div>
+            <div class="time-box"><span id="seconds">00</span><small>Секунд</small></div>
+        </div>
+
+        <button class="magic-btn" onclick="openSurprise()">
+            Балжан апай, осында басыңыз 💖
+        </button>
+    </div>
+
+    <!-- 2-БЕТ: ТОСЫНСЫЙ ЖӘНЕ ЖҮРЕКТЕР БЕТІ -->
+    <div class="container surprise-page hidden" id="surprisePage">
+        <div class="badge">Біздің сүйікті ұстазымыз 👑</div>
+        
+        <!-- Фото осында қойылады -->
+        <div class="photo-frame">
+            <img src="balzhan.jpg" alt="Балжан апай">
+        </div>
+
+        <div class="best-title">Балжан апай лучшая! ❤️</div>
+        
+        <p class="sub-wishes">
+            Әрқашан осылай күлімдеп, жарқырап жүре беріңіз! ✨<br>
+            Сізді <strong>03.12.2026 күні сағат 17:00-де</strong> Google Meet-те асыға күтеміз! 🥰💐
+        </p>
+
+        <button class="back-btn" onclick="goBack()">← Шақыртуға қайту</button>
+    </div>
+
+    <script>
+        // 1. Кері санақ (03.12.2026 17:00)
+        const targetDate = new Date("December 3, 2026 17:00:00").getTime();
+
+        const timer = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            if (distance <= 0) {
+                clearInterval(timer);
+                document.getElementById("countdown").innerHTML = 
+                    "<div style='font-size: 1.3rem; font-weight: 800; color: #ff85b3; padding: 15px;'>🎉 Кездесу уақыты басталды! Google Meet-ке қосылыңыз! 🎉</div>";
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = days < 10 ? "0" + days : days;
+            document.getElementById("hours").innerText = hours < 10 ? "0" + hours : hours;
+            document.getElementById("minutes").innerText = minutes < 10 ? "0" + minutes : minutes;
+            document.getElementById("seconds").innerText = seconds < 10 ? "0" + seconds : seconds;
+        }, 1000);
+
+        // 2. Жүректер генераторы
+        let heartInterval;
+        const heartEmojis = ['❤️', '💖', '💕', '💗', '💓', '💘', '💝', '✨', '🌸'];
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerText = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+            
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 25 + 18) + 'px';
+            
+            const duration = Math.random() * 3 + 2.5;
+            heart.style.animationDuration = duration + 's';
+            
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, duration * 1000);
+        }
+
+        // 3. Екінші бетке өту және жүректерді жаудыру
+        function openSurprise() {
+            document.getElementById('mainPage').classList.add('hidden');
+            document.getElementById('surprisePage').classList.remove('hidden');
+
+            // Бірден 45 жүрек шашырап шығады (таң қалу эффектісі)
+            for (let i = 0; i < 45; i++) {
+                setTimeout(createHeart, i * 40);
+            }
+
+            // Әрі қарай үздіксіз жүректер ұшып тұрады
+            heartInterval = setInterval(createHeart, 180);
+        }
+
+        // Артқа қайту
+        function goBack() {
+            document.getElementById('surprisePage').classList.add('hidden');
+            document.getElementById('mainPage').classList.remove('hidden');
+            clearInterval(heartInterval);
+        }
+    </script>
+</body>
+</html>
